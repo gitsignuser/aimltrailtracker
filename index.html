@@ -1,0 +1,595 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>AI/ML Trailhead</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a trail map. Tiers run top to bottom, each topic is a stop, prerequisite lines connect stops, a side panel holds the stop's resources. */
+:root {
+  --bg:#F2F5F5; --surface:#FFFFFF; --ink:#112124; --muted:#566B6F; --line:#CBD6D8;
+  --accent:#0F6E7E; --accent-ink:#FFFFFF; --active-bg:#E1F1F4;
+  --done:#2E7D4F; --done-bg:#E3F3E9;
+  --next:#D98A00; --next-bg:#FFF1D1; --next-ink:#7A4B00;
+  --lock:#8A9B9E; --scrim:rgba(17,33,36,.35);
+  --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#0C1416; --surface:#142023; --ink:#E6EFF0; --muted:#8FA5A9; --line:#27393D;
+    --accent:#4FC3D6; --accent-ink:#06191C; --active-bg:#10282D;
+    --done:#5BC785; --done-bg:#12281C;
+    --next:#F0B03A; --next-bg:#2B2210; --next-ink:#F6CF7E;
+    --lock:#5F7478; --scrim:rgba(0,0,0,.55); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#0C1416; --surface:#142023; --ink:#E6EFF0; --muted:#8FA5A9; --line:#27393D;
+  --accent:#4FC3D6; --accent-ink:#06191C; --active-bg:#10282D;
+  --done:#5BC785; --done-bg:#12281C;
+  --next:#F0B03A; --next-bg:#2B2210; --next-ink:#F6CF7E;
+  --lock:#5F7478; --scrim:rgba(0,0,0,.55); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5;
+  padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); }
+
+/* header */
+.top { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; justify-content: space-between; }
+.brand h1 { font-family: var(--f-display); font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.1; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+.brand p { margin: 6px 0 0; color: var(--muted); max-width: 52ch; }
+.stats { display: flex; flex-direction: column; gap: 6px; min-width: min(100%, 280px); }
+.stats .row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+.stats b { font-family: var(--f-mono); font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .35s ease; }
+
+.goal { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 13px; color: var(--muted); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: transparent; padding: 7px 12px; font-size: 13px; color: var(--muted); }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+
+/* study next */
+.next { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--next); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--next-ink); background: var(--next-bg); align-self: flex-start; padding: 2px 8px; border-radius: 4px; }
+.next h2 { font-family: var(--f-display); font-size: 1.5rem; margin: 0; letter-spacing: -.01em; }
+.next .why { margin: 0; color: var(--muted); max-width: 72ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; display: inline-block; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.alts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.chip { border: 1px solid var(--line); background: var(--bg); border-radius: 99px; padding: 3px 10px; font-size: 13px; color: var(--ink); }
+button.chip:hover { border-color: var(--accent); }
+
+/* tree */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 2px solid var(--lock); }
+.legend .l-done::before { background: var(--done); border-color: var(--done); }
+.legend .l-active::before { background: var(--active-bg); border-color: var(--accent); }
+.legend .l-ready::before { border-color: var(--ink); }
+.legend .l-lock::before { border-style: dashed; }
+.tree { position: relative; display: flex; flex-direction: column; gap: 40px; padding: 4px 0; }
+#edges { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; overflow: visible; }
+#edges path { fill: none; stroke: var(--line); stroke-width: 1.6; }
+#edges path.ok { stroke: var(--done); opacity: .7; }
+.tier { position: relative; z-index: 1; }
+.tier h3 { font-family: var(--f-mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.tier .nodes { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.node { position: relative; flex: 0 0 158px; min-width: 0; text-align: left; background: var(--surface); border: 2px solid var(--ink); border-radius: 10px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; min-height: 84px; }
+.node .nt { font-family: var(--f-display); font-weight: 600; font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; }
+.node .nm { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.node .bar { height: 5px; }
+.node .nafter { display: none; font-size: 11px; color: var(--muted); }
+.node .tag { position: absolute; top: -10px; right: 8px; font-family: var(--f-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; background: var(--next); color: #1d1300; }
+.node.s-locked { border-style: dashed; border-color: var(--lock); }
+.node.s-locked .nt { color: var(--muted); }
+.node.s-active { border-color: var(--accent); background: var(--active-bg); }
+.node.s-complete { border-color: var(--done); background: var(--done-bg); }
+.node.s-complete .bar > i { background: var(--done); }
+.node.is-next { box-shadow: 0 0 0 3px var(--next); }
+.node:hover { transform: translateY(-1px); }
+.opt { font-style: normal; opacity: .85; }
+
+/* panel */
+.scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 20; }
+.panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); z-index: 30; background: var(--surface); border-left: 1px solid var(--line); overflow-y: auto;
+  padding-top: calc(20px + env(safe-area-inset-top, 0px)); padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); padding-left: 20px; padding-right: max(20px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 14px; }
+.panel .head { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+.panel h2 { font-family: var(--f-display); font-size: 1.4rem; line-height: 1.2; margin: 0; letter-spacing: -.01em; }
+.panel .x { border: 1px solid var(--line); background: transparent; border-radius: 8px; width: 34px; height: 34px; flex: none; font-size: 18px; line-height: 1; }
+.panel .desc { margin: 0; color: var(--muted); }
+.rel { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.res { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.res li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); }
+.chk { flex: none; width: 24px; height: 24px; border: 2px solid var(--lock); border-radius: 6px; background: transparent; display: grid; place-items: center; padding: 0; color: transparent; font-size: 14px; font-weight: 700; margin-top: 1px; }
+.chk[aria-checked="true"] { background: var(--done); border-color: var(--done); color: #fff; }
+.res .rt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.res a { font-weight: 500; text-decoration: none; color: var(--ink); overflow-wrap: anywhere; }
+.res a:hover { color: var(--accent); text-decoration: underline; }
+.res .ty { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.res li.done a { color: var(--muted); text-decoration: line-through; }
+.res .start { color: var(--next-ink); background: var(--next-bg); border-radius: 4px; padding: 0 5px; margin-left: 6px; }
+.panel .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.panel .tools button { border: 1px solid var(--line); background: transparent; border-radius: 8px; padding: 5px 10px; font-size: 13px; color: var(--muted); }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+footer button { border: 1px solid var(--line); background: transparent; border-radius: 8px; padding: 4px 10px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 720px) {
+  .tier .nodes { gap: 14px 10px; }
+  .node { flex: 1 1 calc(50% - 6px); }
+  .node .nafter { display: block; }
+  #edges { display: none; }
+  .tree { gap: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar > i, .node { transition: none; } .node:hover { transform: none; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>AI/ML Trailhead</h1>
+      <p>A prerequisite map of 24 topics and 178 resources, adapted from the Everything AI/ML collection. Tick resources off as you finish them and the next recommended stop updates.</p>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div class="row"><span>Resources done</span><b id="st-res">0 / 0</b></div>
+      <div class="bar"><i id="st-bar" style="width:0%"></i></div>
+      <div class="row"><span>Topics complete</span><b id="st-top">0 / 0</b></div>
+    </div>
+  </header>
+
+  <div class="goal">
+    <span>Recommend for</span>
+    <div class="seg" role="group" aria-label="Learning goal">
+      <button type="button" data-goal="research" aria-pressed="true">AI research</button>
+      <button type="button" data-goal="eng" aria-pressed="false">AI engineering</button>
+      <button type="button" data-goal="all" aria-pressed="false">Everything</button>
+    </div>
+  </div>
+
+  <section class="next" id="next" aria-label="Study next"></section>
+
+  <div class="legend" aria-hidden="true">
+    <span class="l-done">Complete</span><span class="l-active">In progress</span><span class="l-ready">Ready to start</span><span class="l-lock">Needs earlier topics first</span>
+  </div>
+
+  <main class="tree" id="tree"><svg id="edges" aria-hidden="true"></svg></main>
+
+  <footer>
+    <span id="sync">Saved on this device</span>
+    <button type="button" id="reset">Reset progress</button>
+  </footer>
+</div>
+
+<div id="scrim" class="scrim" hidden></div>
+<aside id="panel" class="panel" hidden aria-label="Topic resources"></aside>
+
+<script>
+const TIERS = ["Foundations","Core","Build","Deepen","Specialize","Frontier"];
+const GOALS = { research: "AI research", eng: "AI engineering" };
+/* n: id, t: title, d: description, p: prerequisites, g: [research, engineering] weight 0-3, o: optional, r: [title, url, type] (first one is the suggested start) */
+const NODES = [
+{id:"python",t:"Python & Data Stack",d:"The language and the NumPy, pandas, Matplotlib toolkit every later topic assumes.",p:[],g:[3,3],o:0,r:[
+ ["Intro to Python, Harvard CS50","https://cs50.harvard.edu/python/2022/","course"],
+ ["NumPy quickstart","https://numpy.org/devdocs/user/quickstart.html","docs"],
+ ["pandas getting started tutorials","https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html","docs"],
+ ["Matplotlib tutorials","https://matplotlib.org/stable/tutorials/index.html","docs"],
+ ["AI Python for Beginners, Coursera","https://www.coursera.org/learn/ai-python-for-beginners","course"],
+ ["Data Science for Beginners, Microsoft","https://github.com/microsoft/Data-Science-For-Beginners","course"]]},
+{id:"la",t:"Linear Algebra",d:"Vectors, matrices, eigenvalues and SVD: the language models are written in.",p:[],g:[3,1],o:0,r:[
+ ["Essence of Linear Algebra, 3Blue1Brown","https://www.3blue1brown.com/topics/linear-algebra","video"],
+ ["Linear Algebra 18.06, MIT OpenCourseWare","https://ocw.mit.edu/courses/mathematics/18-06-linear-algebra-spring-2010/","course"],
+ ["Mathematics for Machine Learning","https://mml-book.github.io/","book"],
+ ["Math for ML lecture notes, UC Berkeley","https://gwthomas.github.io/docs/math4ml.pdf","book"]]},
+{id:"prob",t:"Probability & Statistics",d:"Distributions, expectation, estimation and Bayesian thinking, the basis of how models learn from data.",p:[],g:[3,2],o:0,r:[
+ ["StatQuest, Josh Starmer","https://www.youtube.com/@statquest","video"],
+ ["Probability and Statistics lectures, Stanford","https://www.youtube.com/watch?v=2MuDZIAzBMY&list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg","course"],
+ ["Stats 116 syllabus, Stanford","https://web.stanford.edu/class/stats116/syllabus.html","course"],
+ ["Bayesian inference, StatLect","https://www.statlect.com/fundamentals-of-statistics/Bayesian-inference","docs"]]},
+{id:"calc",t:"Calculus & Optimization",d:"Gradients, the chain rule and gradient descent, which is what training actually does.",p:[],g:[3,1],o:0,r:[
+ ["Essence of Calculus, 3Blue1Brown","https://www.3blue1brown.com/topics/calculus","video"],
+ ["Multivariable calculus, Khan Academy","https://www.khanacademy.org/math/multivariable-calculus","course"],
+ ["Optimization algorithms in ML, GeeksforGeeks","https://www.geeksforgeeks.org/optimization-algorithms-in-machine-learning/","docs"]]},
+{id:"mlcore",t:"ML Fundamentals",d:"Supervised and unsupervised learning, bias and variance, regularization, evaluation.",p:["python","la","prob","calc"],g:[3,3],o:0,r:[
+ ["Machine Learning Crash Course, Google","https://developers.google.com/machine-learning/crash-course","course"],
+ ["Machine Learning, Andrew Ng","https://www.coursera.org/learn/machine-learning","course"],
+ ["An Introduction to Statistical Learning","https://www.statlearning.com/","book"],
+ ["CS229 Machine Learning, Stanford","https://cs229.stanford.edu/","course"],
+ ["The Hundred-Page Machine Learning Book","https://themlbook.com/","book"],
+ ["MLU-Explain interactive articles","https://mlu-explain.github.io","tool"],
+ ["Supervised learning, a comprehensive guide","https://medium.com/@kodeinkgp/supervised-learning-a-comprehensive-guide-7032b34d5097","blog"],
+ ["What is unsupervised learning, Google Cloud","https://cloud.google.com/discover/what-is-unsupervised-learning","docs"],
+ ["Regularization in machine learning","https://www.geeksforgeeks.org/regularization-in-machine-learning/","docs"],
+ ["Model evaluation metrics, scikit-learn","https://scikit-learn.org/stable/modules/model_evaluation.html","docs"]]},
+{id:"prompting",t:"Prompting & LLM APIs",d:"Get reliable output from chat models and call them from code. Needs only Python, so you can start early.",p:["python"],g:[1,3],o:0,r:[
+ ["Prompt Engineering Overview, Anthropic","https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview","docs"],
+ ["Prompt Engineering Interactive Tutorial, Anthropic","https://github.com/anthropics/prompt-eng-interactive-tutorial","repo"],
+ ["Prompt Engineering Guide","https://www.promptingguide.ai/","docs"],
+ ["How I Use LLMs, Andrej Karpathy","https://www.youtube.com/watch?v=EWvNQjAaOHw","video"],
+ ["Prompt engineering, OpenAI API","https://platform.openai.com/docs/guides/prompt-engineering","docs"],
+ ["ChatGPT Prompt Engineering for Developers, DeepLearning.AI","https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/","course"],
+ ["The Prompt Report: a survey of prompting techniques","https://arxiv.org/abs/2406.06608","paper"],
+ ["Google Prompting Essentials","https://grow.google/prompting-essentials/","course"],
+ ["Claude 101, Claude Academy","https://academy.claude.com/courses/claude-101","course"],
+ ["Generative AI for Beginners, Microsoft","https://github.com/microsoft/generative-ai-for-beginners","course"]]},
+{id:"codeagents",t:"AI-Assisted Coding",d:"Use coding agents to write, review and debug code faster. Optional, but it speeds up every project below.",p:["python"],g:[1,2],o:1,r:[
+ ["Best practices for Claude Code","https://code.claude.com/docs/en/best-practices","docs"],
+ ["Learn 99% of Claude Code in One Video, Tech With Tim","https://www.youtube.com/watch?v=3TwbE7gv6qo","video"],
+ ["Claude Code prompt library","https://code.claude.com/docs/en/prompt-library","docs"],
+ ["GitHub Copilot fundamentals, Microsoft Learn","https://learn.microsoft.com/en-us/training/paths/copilot/","course"],
+ ["Generative AI for Software Development, DeepLearning.AI","https://www.deeplearning.ai/courses/generative-ai-for-software-development/","course"]]},
+{id:"classical",t:"Classical ML in Practice",d:"scikit-learn, trees, boosting and clustering on real tables, plus your first Kaggle-style projects.",p:["mlcore"],g:[2,3],o:0,r:[
+ ["scikit-learn tutorial","https://scikit-learn.org/1.4/tutorial/index.html","docs"],
+ ["Hands-On Machine Learning with Scikit-Learn, Keras and TensorFlow","https://www.oreilly.com/library/view/hands-on-machine-learning/9781492032632/","book"],
+ ["Titanic: Machine Learning from Disaster, Kaggle","https://www.kaggle.com/c/titanic","practice"],
+ ["House Prices, Kaggle","https://www.kaggle.com/competitions/home-data-for-ml-course","practice"],
+ ["Feature engineering guide","https://www.geeksforgeeks.org/what-is-feature-engineering/","docs"],
+ ["Clustering, scikit-learn","https://scikit-learn.org/stable/modules/clustering.html","docs"],
+ ["Decomposition and PCA, scikit-learn","https://scikit-learn.org/stable/modules/decomposition.html","docs"],
+ ["XGBoost documentation","https://xgboost.readthedocs.io/en/latest/","docs"],
+ ["Structuring Machine Learning Projects, Andrew Ng","https://www.coursera.org/learn/machine-learning-projects","course"],
+ ["Matrix times Vector, Deep-ML","https://www.deep-ml.com/problems/1","practice"],
+ ["K-Means Clustering, Deep-ML","https://www.deep-ml.com/problems/17","practice"],
+ ["Decision Tree Learning, Deep-ML","https://www.deep-ml.com/problems/20","practice"],
+ ["Forecasting: Principles and Practice","https://otexts.com/fpp3/","book"]]},
+{id:"dl",t:"Deep Learning Fundamentals",d:"Neurons, backpropagation, loss functions and why depth works. Build one from scratch before using a framework.",p:["mlcore"],g:[3,2],o:0,r:[
+ ["Neural Networks series, 3Blue1Brown","https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi","video"],
+ ["Neural Networks: Zero to Hero, Andrej Karpathy","https://karpathy.ai/zero-to-hero.html","video"],
+ ["Deep Learning Specialization, Coursera","https://www.coursera.org/specializations/deep-learning","course"],
+ ["Practical Deep Learning for Coders, fast.ai","https://course.fast.ai/","course"],
+ ["Dive into Deep Learning","https://d2l.ai/","book"],
+ ["Deep Learning, Goodfellow, Bengio and Courville","https://www.deeplearningbook.org/","book"],
+ ["TensorFlow Playground","https://playground.tensorflow.org","tool"],
+ ["Loss functions in machine learning, DataCamp","https://www.datacamp.com/tutorial/loss-function-in-machine-learning","docs"],
+ ["Activation functions cheat sheet","https://ml-cheatsheet.readthedocs.io/en/latest/activation_functions.html","docs"],
+ ["Single Neuron, Deep-ML","https://www.deep-ml.com/problems/24","practice"],
+ ["Simple RNN with Backpropagation, Deep-ML","https://www.deep-ml.com/problems/62","practice"]]},
+{id:"rag",t:"Retrieval-Augmented Generation",d:"Give a model your own documents with embeddings and retrieval, then measure whether answers improved.",p:["prompting"],g:[1,3],o:0,r:[
+ ["Building and Evaluating Advanced RAG, DeepLearning.AI","https://www.deeplearning.ai/short-courses/building-evaluating-advanced-rag/","course"],
+ ["LangChain: Chat with Your Data, DeepLearning.AI","https://www.deeplearning.ai/short-courses/langchain-chat-with-your-data/","course"],
+ ["Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks","https://arxiv.org/abs/2005.11401","paper"],
+ ["Knowledge Graphs for RAG, DeepLearning.AI","https://www.deeplearning.ai/short-courses/knowledge-graphs-rag/","course"],
+ ["Building Agentic RAG with LlamaIndex, DeepLearning.AI","https://www.deeplearning.ai/short-courses/building-agentic-rag-with-llamaindex/","course"]]},
+{id:"agents",t:"Agents & MCP",d:"Tool use, planning loops, memory and the Model Context Protocol, and when a plain workflow beats an agent.",p:["prompting"],g:[1,3],o:0,r:[
+ ["Building Effective AI Agents, Anthropic","https://www.anthropic.com/research/building-effective-agents","blog"],
+ ["AI Agents Course, Hugging Face","https://huggingface.co/learn/agents-course/en/unit0/introduction","course"],
+ ["AI Agents for Beginners, Microsoft","https://github.com/microsoft/ai-agents-for-beginners","course"],
+ ["Intro to Model Context Protocol, Coursera","https://www.coursera.org/learn/intro-to-model-context-protocol-mcp","course"],
+ ["Evaluating AI Agents, DeepLearning.AI","https://www.deeplearning.ai/short-courses/evaluating-ai-agents/","course"],
+ ["LLMs as Operating Systems: Agent Memory, DeepLearning.AI","https://www.deeplearning.ai/short-courses/llms-as-operating-systems-agent-memory/","course"],
+ ["Introduction to the Agent2Agent protocol, Google Cloud","https://www.youtube.com/watch?v=Fbr_Solax1w","video"],
+ ["Agent Skills open standard","https://agentskills.io/home","docs"]]},
+{id:"local",t:"Run Models Locally",d:"Run open models on your own machine with Ollama. Optional, useful for private experiments and cheap iteration.",p:["prompting"],g:[1,2],o:1,r:[
+ ["Ollama quickstart","https://docs.ollama.com/quickstart","docs"],
+ ["Learn Local AI in 30 Minutes, Dave Ebbelaar","https://www.youtube.com/watch?v=OSnAd5SuT_k","video"],
+ ["Tool calling, Ollama docs","https://docs.ollama.com/capabilities/tool-calling","docs"],
+ ["Can I Run AI?","https://www.canirun.ai/","tool"],
+ ["Free LLM API Hub","https://freellmapihub.com/","tool"],
+ ["Whisper, OpenAI","https://github.com/openai/whisper","repo"]]},
+{id:"security",t:"AI Security & Safety",d:"Prompt injection, data leakage and agent risks, plus a framework for using AI responsibly.",p:["prompting"],g:[1,2],o:0,r:[
+ ["OWASP Top 10 for LLM Applications","https://owasp.org/www-project-top-10-for-large-language-model-applications/","docs"],
+ ["AI Fluency: Framework and Foundations, Claude Academy","https://academy.claude.com/courses/ai-fluency-framework-foundations","course"],
+ ["Secure AI Framework, Google","https://safety.google/cybersecurity-advancements/saif/","docs"],
+ ["Orca AI Incident Archive","https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive","repo"]]},
+{id:"n8n",t:"Workflow Automation (n8n)",d:"Wire models into scheduled and event-driven workflows without writing a service. Optional.",p:["prompting"],g:[0,1],o:1,r:[
+ ["Build your first workflow, n8n","https://docs.n8n.io/build-your-first-workflow","docs"],
+ ["Understand n8n's data structure","https://docs.n8n.io/build/work-with-data/understand-n8ns-data-structure","docs"],
+ ["HTTP Request node","https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest","docs"],
+ ["AI Agent node","https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent","docs"],
+ ["Handle errors gracefully","https://docs.n8n.io/build/flow-logic/handle-errors-gracefully","docs"],
+ ["Human-in-the-loop for tools","https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools","docs"],
+ ["Why test AI workflows: evaluations","https://docs.n8n.io/build/integrate-ai/test-and-improve-ai-workflows/understand-why-to-test","docs"],
+ ["Self-hosted AI starter kit","https://docs.n8n.io/deploy/host-n8n/deploy-with-the-ai-starter-kit","docs"]]},
+{id:"pytorch",t:"PyTorch & Training Practice",d:"Tensors, autograd, training loops, GPUs and debugging a model that will not learn.",p:["dl"],g:[3,3],o:0,r:[
+ ["PyTorch tutorials","https://pytorch.org/tutorials/","docs"],
+ ["PyTorch introduction video","https://www.youtube.com/watch?v=V_xro1bcAuA","video"],
+ ["Keras getting started","https://keras.io/getting_started/","docs"],
+ ["TensorFlow introduction video","https://www.youtube.com/watch?v=tPYj3fFJGjk","video"],
+ ["Hyperparameter tuning guide","https://www.geeksforgeeks.org/hyperparameter-tuning/","docs"]]},
+{id:"frameworks",t:"Agent Frameworks",d:"LangChain, LangGraph, crewAI, Google ADK and Agno, so you can pick one instead of reading about all of them.",p:["agents","rag"],g:[0,3],o:0,r:[
+ ["LangChain for LLM Application Development, DeepLearning.AI","https://www.deeplearning.ai/short-courses/langchain-for-llm-application-development/","course"],
+ ["LangChain documentation","https://python.langchain.com/docs/get_started/introduction","docs"],
+ ["AI Agents in LangGraph, DeepLearning.AI","https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/","course"],
+ ["LangGraph tutorials","https://langchain-ai.github.io/langgraph/tutorials/introduction/","docs"],
+ ["Multi AI Agent Systems with crewAI, DeepLearning.AI","https://www.deeplearning.ai/short-courses/multi-ai-agent-systems-with-crewai/","course"],
+ ["Google Agent Development Kit docs","https://google.github.io/adk-docs/","docs"],
+ ["AI Agentic Design Patterns with AutoGen, DeepLearning.AI","https://www.deeplearning.ai/short-courses/ai-agentic-design-patterns-with-autogen/","course"],
+ ["Agno documentation","https://docs.agno.com/introduction/agents","docs"]]},
+{id:"cv",t:"Computer Vision",d:"Convolutional networks, detection, segmentation and generative image models.",p:["dl","pytorch"],g:[2,1],o:0,r:[
+ ["CS231n: Convolutional Networks for Visual Recognition, Stanford","https://www.youtube.com/watch?v=vT1JzLTH4G4&list=PLSVEhWrZWDHQTBmWZufjxpw3s8sveJtnJ","course"],
+ ["CNN Explainer","https://poloclub.github.io/cnn-explainer/","tool"],
+ ["Computer Vision mini-course, Kaggle","https://www.kaggle.com/learn/computer-vision","course"],
+ ["Computer vision fundamentals, GeeksforGeeks","https://www.geeksforgeeks.org/computer-vision/","docs"],
+ ["What is a GAN, AWS","https://aws.amazon.com/what-is/gan/","docs"],
+ ["Generative Dog Images, Kaggle","https://www.kaggle.com/c/generative-dog-images","practice"]]},
+{id:"nlp",t:"NLP & Sequence Models",d:"Tokenization, embeddings, RNNs and the BERT-style models that came before today's LLMs.",p:["dl","pytorch"],g:[3,2],o:0,r:[
+ ["CS224n: NLP with Deep Learning, Stanford","https://www.youtube.com/watch?v=rmVRLeJRkl4&list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4","course"],
+ ["NLP Course, Hugging Face","https://huggingface.co/learn/nlp-course/chapter1/1","course"],
+ ["Speech and Language Processing, Jurafsky and Martin","https://web.stanford.edu/~jurafsky/slp3/","book"],
+ ["Natural Language Processing is Fun","https://medium.com/@ageitgey/natural-language-processing-is-fun-9a0bff37854e","blog"],
+ ["BERT: Pre-training of Deep Bidirectional Transformers","https://arxiv.org/abs/1810.04805","paper"],
+ ["Sentiment Analysis on Movie Reviews, Kaggle","https://www.kaggle.com/c/sentiment-analysis-on-movie-reviews","practice"]]},
+{id:"rl",t:"Reinforcement Learning",d:"Markov decision processes, Q-learning and policy gradients.",p:["dl","pytorch"],g:[3,1],o:0,r:[
+ ["Introduction to RL, OpenAI Spinning Up","https://spinningup.openai.com/en/latest/user/introduction.html","docs"],
+ ["Reinforcement Learning lectures, David Silver","https://www.youtube.com/watch?v=2pWv7GOvuf0&list=PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ","course"],
+ ["Reinforcement Learning: An Introduction, Sutton and Barto","http://incompleteideas.net/book/the-book-2nd.html","book"],
+ ["Deep Reinforcement Learning Course, Hugging Face","https://huggingface.co/learn/deep-rl-course/unit0/introduction","course"],
+ ["Reinforcement Learning Specialization, Coursera","https://www.coursera.org/specializations/reinforcement-learning","course"],
+ ["CS285 Deep Reinforcement Learning, Berkeley","http://rail.eecs.berkeley.edu/deeprlcourse/","course"],
+ ["Playing Atari with Deep Reinforcement Learning","https://arxiv.org/abs/1312.5602","paper"],
+ ["Key papers in deep RL, Spinning Up","https://spinningup.openai.com/en/latest/spinningup/keypapers.html","paper"]]},
+{id:"transformers",t:"Transformers & LLM Internals",d:"Attention, tokenization, pretraining and how a GPT is built, from visual intuition to code.",p:["dl","pytorch"],g:[3,3],o:0,r:[
+ ["Large Language Models Explained Briefly, 3Blue1Brown","https://www.youtube.com/watch?v=LPZh9BOjkQs","video"],
+ ["The Illustrated Transformer, Jay Alammar","http://jalammar.github.io/illustrated-transformer/","blog"],
+ ["Intro to Large Language Models, Andrej Karpathy","https://www.youtube.com/watch?v=zjkBMFhNj_g","video"],
+ ["Transformer Explainer","https://poloclub.github.io/transformer-explainer/","tool"],
+ ["Attention Is All You Need","https://arxiv.org/abs/1706.03762","paper"],
+ ["Let's build GPT from scratch, Andrej Karpathy","https://www.youtube.com/watch?v=kCc8FmEb1nY","video"],
+ ["The Annotated Transformer, Harvard NLP","https://nlp.seas.harvard.edu/annotated-transformer/","blog"],
+ ["Deep Dive into LLMs like ChatGPT, Andrej Karpathy","https://www.youtube.com/watch?v=7xTGNNLPyMI","video"],
+ ["3D visualization of an LLM, Brendan Bycroft","http://bbycroft.net/llm","tool"],
+ ["LLM Course, Hugging Face","https://huggingface.co/learn/llm-course","course"],
+ ["Hands-On Large Language Models, Alammar and Grootendorst","https://www.amazon.com/Hands-Large-Language-Models-Understanding/dp/1098150961","book"],
+ ["Language Models are Few-Shot Learners (GPT-3)","https://arxiv.org/abs/2005.14165","paper"],
+ ["OpenAI Tokenizer","https://platform.openai.com/tokenizer","tool"],
+ ["CS336: Language Modeling from Scratch, Stanford","https://stanford-cs336.github.io/spring2025/","course"]]},
+{id:"mlops",t:"MLOps & Deployment",d:"Ship models: pipelines, serving, monitoring, data systems and the cost of running them.",p:["classical","pytorch"],g:[1,3],o:0,r:[
+ ["Designing Machine Learning Systems, Chip Huyen","https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/","book"],
+ ["MLOps principles, ml-ops.org","https://ml-ops.org/","docs"],
+ ["Full Stack Deep Learning","https://fullstackdeeplearning.com/course/2022/","course"],
+ ["Three levels of ML software, ml-ops.org","https://ml-ops.org/content/three-levels-of-ml-software","docs"],
+ ["AI Engineering, Chip Huyen","https://www.oreilly.com/library/view/ai-engineering/9781098166298/","book"],
+ ["MLOps for Generative AI, Google Cloud Skills Boost","https://www.cloudskillsboost.google/course_templates/927","course"],
+ ["Designing Data-Intensive Applications","https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/","book"],
+ ["Three strategies for optimizing AI costs, Google Cloud","https://cloud.google.com/transform/three-proven-strategies-for-optimizing-ai-costs","blog"]]},
+{id:"interview",t:"Practice & Interview Prep",d:"Coding drills, ML system design and company-style questions. Do it alongside the topics, not only at the end.",p:["classical","pytorch"],g:[0,3],o:0,r:[
+ ["Introduction to Machine Learning Interviews, Chip Huyen","https://huyenchip.com/ml-interviews-book/","book"],
+ ["ML Interviews MVP","https://github.com/khangich/machine-learning-interview","repo"],
+ ["ML system design: 650 case studies","https://github.com/mallahyari/ml-practical-usecases","repo"],
+ ["AI system design interview","https://github.com/landedjobs/ai-system-design-interview","repo"],
+ ["AI engineer interview prep","https://github.com/landedjobs/awesome-ai-engineer-interview","repo"],
+ ["AI Engineering from Scratch","https://github.com/rohitg00/ai-engineering-from-scratch","repo"],
+ ["Home Credit Default Risk, Kaggle","https://www.kaggle.com/c/home-credit-default-risk","practice"]]},
+{id:"finetune",t:"Fine-tuning & Post-training",d:"Supervised fine-tuning, LoRA, distillation and reinforcement learning for reasoning models.",p:["transformers"],g:[3,3],o:0,r:[
+ ["Finetuning Large Language Models, DeepLearning.AI","https://www.deeplearning.ai/short-courses/finetuning-large-language-models/","course"],
+ ["Fine-tuning and RL for LLMs: Intro to Post-Training, DeepLearning.AI","https://www.deeplearning.ai/courses/fine-tuning-and-reinforcement-learning-for-llms-intro-to-post-training/","course"],
+ ["LoRA: Low-Rank Adaptation of Large Language Models","https://arxiv.org/abs/2106.09685","paper"],
+ ["Chain-of-Thought Prompting Elicits Reasoning in LLMs","https://arxiv.org/abs/2201.11903","paper"],
+ ["DeepSeek-R1: Incentivizing Reasoning in LLMs with RL","https://arxiv.org/abs/2501.12948","paper"],
+ ["Distilling the Knowledge in a Neural Network","https://arxiv.org/abs/1503.02531","paper"],
+ ["Generative AI Advanced Fine-Tuning for LLMs, IBM","https://www.coursera.org/learn/generative-ai-advanced-fine-tuning-for-llms","course"]]},
+{id:"research",t:"Reading Research",d:"Read papers efficiently and keep up with the field. Pick one paper a week and write down what you would test next.",p:["transformers"],g:[3,1],o:0,r:[
+ ["arXiv","https://arxiv.org/","tool"],
+ ["Lilian Weng's blog","https://lilianweng.github.io/","blog"],
+ ["CS25: Transformers United, Stanford","https://web.stanford.edu/class/cs25/","course"],
+ ["Ai2 Asta research assistant","https://asta.allen.ai","tool"],
+ ["Self-supervised learning, Lilian Weng","https://lilianweng.github.io/posts/2021-05-31-self-supervised-learning/","blog"],
+ ["Understanding Deep Learning Requires Rethinking Generalization","https://arxiv.org/abs/1611.03530","paper"],
+ ["Monolith: Real Time Recommendation System, ByteDance","https://arxiv.org/abs/2209.07663","paper"],
+ ["Google DeepMind blog","https://deepmind.google/discover/blog/","blog"],
+ ["Google Research blog","https://research.google/blog/","blog"],
+ ["OpenAI news","https://openai.com/news/","blog"],
+ ["Meta AI blog","https://ai.meta.com/blog/","blog"],
+ ["Apple Machine Learning Research","https://machinelearning.apple.com/","blog"]]}
+];
+
+/* ---------- derived structure ---------- */
+const BY = Object.fromEntries(NODES.map(n => [n.id, n]));
+const TYPE_LABEL = {course:"Course",video:"Video",book:"Book",docs:"Docs",paper:"Paper",repo:"Repo",tool:"Tool",practice:"Practice",blog:"Article"};
+function tierOf(n){ if (n.tier != null) return n.tier; n.tier = n.p.length ? 1 + Math.max(...n.p.map(p => tierOf(BY[p]))) : 0; return n.tier; }
+NODES.forEach(tierOf);
+const DEPS = Object.fromEntries(NODES.map(n => [n.id, NODES.filter(m => m.p.includes(n.id)).map(m => m.id)]));
+function rid(u){ let h = 5381; for (let i = 0; i < u.length; i++) h = ((h << 5) + h + u.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+NODES.forEach(n => n.r = n.r.map(x => ({ title: x[0], url: x[1], type: x[2], id: rid(x[1]) })));
+const TOTAL = NODES.reduce((s, n) => s + n.r.length, 0);
+
+/* ---------- state ---------- */
+const LS = "trailhead:v1";
+let state = { done: {}, goal: "research" };
+try { const s = JSON.parse(localStorage.getItem(LS) || "null"); if (s && s.done) state = { done: s.done, goal: s.goal || "research" }; } catch (e) {}
+let openId = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function compute(){
+  const c = {};
+  NODES.forEach(n => {
+    const d = n.r.filter(r => state.done[r.id]).length;
+    c[n.id] = { d, total: n.r.length, prog: d / n.r.length, complete: d === n.r.length, started: d > 0 && d < n.r.length };
+  });
+  NODES.forEach(n => {
+    const x = c[n.id];
+    x.unlocked = n.p.every(p => c[p].prog >= 0.5);
+    x.status = x.complete ? "complete" : x.started ? "active" : x.unlocked ? "ready" : "locked";
+  });
+  return c;
+}
+
+function recommend(c){
+  const gi = state.goal === "research" ? 0 : state.goal === "eng" ? 1 : -1;
+  return NODES.filter(n => !c[n.id].complete && c[n.id].unlocked).map(n => {
+    const w = gi < 0 ? 1.5 : n.g[gi];
+    return { n, score: w * 10 + (c[n.id].started ? 12 : 0) + DEPS[n.id].length * 2 - n.tier * 0.5 - (n.o ? 6 : 0) };
+  }).sort((a, b) => b.score - a.score).map(x => x.n);
+}
+
+function reason(n, c){
+  const gi = state.goal === "research" ? 0 : state.goal === "eng" ? 1 : -1;
+  const parts = [];
+  if (c[n.id].started) parts.push("You are " + Math.round(c[n.id].prog * 100) + "% through this one, so finishing it keeps your momentum.");
+  else if (!n.p.length) parts.push("It has no prerequisites, so you can start today.");
+  else parts.push("It builds on " + n.p.map(p => BY[p].t).join(", ") + ", which you have mostly covered.");
+  const dep = DEPS[n.id].filter(d => !c[d].complete);
+  if (dep.length) parts.push("Finishing it moves " + dep.slice(0, 3).map(d => BY[d].t).join(", ") + (dep.length > 3 ? " and more" : "") + " closer.");
+  if (gi >= 0 && n.g[gi] >= 3) parts.push("It is core for " + GOALS[state.goal] + ".");
+  return parts.join(" ");
+}
+
+/* ---------- render ---------- */
+function renderStats(c){
+  const done = Object.keys(state.done).filter(k => NODES.some(n => n.r.some(r => r.id === k))).length;
+  $("st-res").textContent = done + " / " + TOTAL;
+  $("st-bar").style.width = (done / TOTAL * 100) + "%";
+  $("st-top").textContent = NODES.filter(n => c[n.id].complete).length + " / " + NODES.length;
+  document.querySelectorAll("[data-goal]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.goal === state.goal)));
+}
+
+function renderNext(c, recs){
+  const el = $("next");
+  if (!recs.length) {
+    el.innerHTML = '<span class="eyebrow">Study next</span><h2>Every unlocked topic is complete</h2><p class="why">Open a locked topic to keep going, or revisit the research reading list.</p>';
+    return;
+  }
+  const n = recs[0], first = n.r.find(r => !state.done[r.id]);
+  const alts = recs.slice(1, 3);
+  el.innerHTML = '<span class="eyebrow">Study next</span><h2>' + esc(n.t) + '</h2><p class="why">' + esc(reason(n, c)) + '</p>' +
+    '<div class="actions"><button type="button" class="btn" data-open="' + n.id + '">Open topic</button>' +
+    (first ? '<a class="btn ghost" href="' + esc(first.url) + '" target="_blank" rel="noopener">Start: ' + esc(first.title) + '</a>' : '') + '</div>' +
+    (alts.length ? '<div class="alts"><span>Also good:</span>' + alts.map(a => '<button type="button" class="chip" data-open="' + a.id + '">' + esc(a.t) + '</button>').join("") + '</div>' : '');
+}
+
+function renderTree(c, recs){
+  const tree = $("tree"), svg = $("edges");
+  const nextId = recs.length ? recs[0].id : null;
+  const rows = TIERS.map((name, i) => {
+    const ns = NODES.filter(n => n.tier === i);
+    if (!ns.length) return "";
+    return '<section class="tier"><h3>' + esc(name) + '</h3><div class="nodes">' + ns.map(n => {
+      const x = c[n.id];
+      return '<button type="button" class="node s-' + x.status + (n.id === nextId ? ' is-next' : '') + '" data-open="' + n.id + '" data-id="' + n.id + '">' +
+        (n.id === nextId ? '<span class="tag">Next</span>' : '') +
+        '<span class="nt">' + esc(n.t) + (n.o ? ' <em class="opt">(optional)</em>' : '') + '</span>' +
+        '<span class="bar"><i style="width:' + (x.prog * 100) + '%"></i></span>' +
+        '<span class="nm"><span>' + x.d + '/' + x.total + '</span><span>' + (x.complete ? "done" : x.status === "locked" ? "locked" : Math.round(x.prog * 100) + "%") + '</span></span>' +
+        (n.p.length ? '<span class="nafter">after ' + esc(n.p.map(p => BY[p].t).join(", ")) + '</span>' : '') +
+        '</button>';
+    }).join("") + '</div></section>';
+  }).join("");
+  tree.innerHTML = rows;
+  tree.prepend(svg);
+  drawEdges(c);
+}
+
+function drawEdges(c){
+  const tree = $("tree"), svg = $("edges");
+  if (!svg) return;
+  if (!tree.contains(svg)) tree.prepend(svg);
+  const box = tree.getBoundingClientRect();
+  svg.setAttribute("width", box.width); svg.setAttribute("height", box.height);
+  if (getComputedStyle(svg).display === "none") { svg.innerHTML = ""; return; }
+  const cc = c || compute();
+  let d = "";
+  NODES.forEach(n => n.p.forEach(p => {
+    const a = tree.querySelector('[data-id="' + p + '"]'), b = tree.querySelector('[data-id="' + n.id + '"]');
+    if (!a || !b) return;
+    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    const x1 = ra.left + ra.width / 2 - box.left, y1 = ra.bottom - box.top, x2 = rb.left + rb.width / 2 - box.left, y2 = rb.top - box.top;
+    const m = (y2 - y1) / 2;
+    d += '<path class="' + (cc[p].complete ? "ok" : "") + '" d="M' + x1 + ' ' + y1 + ' C' + x1 + ' ' + (y1 + m) + ' ' + x2 + ' ' + (y2 - m) + ' ' + x2 + ' ' + y2 + '"/>';
+  }));
+  svg.innerHTML = d;
+}
+
+function renderPanel(c){
+  const p = $("panel"), s = $("scrim");
+  if (!openId) { p.hidden = true; s.hidden = true; return; }
+  const n = BY[openId], x = c[openId], keep = p.scrollTop;
+  const rel = (label, ids) => ids.length ? '<div class="rel"><span>' + label + '</span>' + ids.map(i => '<button type="button" class="chip" data-open="' + i + '">' + esc(BY[i].t) + '</button>').join("") + '</div>' : "";
+  p.innerHTML = '<div class="head"><div><div class="ty" style="font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">' + esc(TIERS[n.tier]) + (n.o ? " · optional" : "") + '</div><h2>' + esc(n.t) + '</h2></div><button type="button" class="x" id="close" aria-label="Close">×</button></div>' +
+    '<p class="desc">' + esc(n.d) + '</p>' +
+    '<div><div class="bar"><i style="width:' + (x.prog * 100) + '%"></i></div><div class="rel" style="margin-top:6px"><span>' + x.d + ' of ' + x.total + ' resources done</span></div></div>' +
+    (x.status === "locked" ? '<div class="rel"><span>Recommended after you are about halfway through the topics below.</span></div>' : "") +
+    rel("Builds on", n.p) + rel("Leads to", DEPS[n.id]) +
+    '<div class="tools"><button type="button" data-all="1">Mark all done</button><button type="button" data-all="0">Clear</button></div>' +
+    '<ul class="res">' + n.r.map((r, i) => '<li class="' + (state.done[r.id] ? "done" : "") + '"><button type="button" class="chk" role="checkbox" aria-checked="' + !!state.done[r.id] + '" aria-label="Mark ' + esc(r.title) + ' as done" data-res="' + r.id + '">✓</button>' +
+      '<div class="rt"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a><span class="ty">' + TYPE_LABEL[r.type] + (i === 0 ? '<span class="start">start here</span>' : "") + '</span></div></li>').join("") + '</ul>';
+  p.hidden = false; s.hidden = false; p.scrollTop = keep;
+}
+
+function renderAll(){
+  const c = compute(), recs = recommend(c);
+  renderStats(c); renderNext(c, recs); renderTree(c, recs); renderPanel(c);
+}
+
+/* ---------- persistence ---------- */
+let ref = null, synced = false, saveTimer = null;
+function setSync(t){ $("sync").textContent = t; }
+function save(){
+  try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {}
+  if (!ref || !synced) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    ref.set({ done: state.done, goal: state.goal, updated: Date.now() }).then(() => setSync("Synced to your Claude account"), () => setSync("Saved on this device"));
+  }, 600);
+}
+async function connect(){
+  try {
+    const db = await claude.use("db"), user = await claude.use("user");
+    if (!db || !user) return;
+    const id = await user.id();
+    ref = db.collection("data/users/" + id).doc("progress");
+    for (let tries = 0; tries < 2; tries++) {
+      const snap = await ref.get();
+      const cached = snap.metadata && snap.metadata.fromCache;
+      if (cached && !snap.exists) { await new Promise(r => setTimeout(r, 3000)); continue; }
+      if (snap.exists) {
+        const r = snap.data() || {};
+        const merged = Object.assign({}, r.done || {}, state.done);
+        state = { done: merged, goal: r.goal || state.goal };
+      }
+      synced = true;
+      setSync("Synced to your Claude account");
+      renderAll(); save();
+      return;
+    }
+  } catch (e) {}
+}
+
+/* ---------- events ---------- */
+function open(id){
+  if (!BY[id]) return;
+  openId = id;
+  try { location.hash = id; } catch (e) {}
+  renderPanel(compute());
+  const x = $("close"); if (x) x.focus();
+}
+function close(){
+  openId = null;
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
+  renderPanel(compute());
+}
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-open]"); if (o) { open(o.dataset.open); return; }
+  const g = e.target.closest("[data-goal]"); if (g) { state.goal = g.dataset.goal; save(); renderAll(); return; }
+  const r = e.target.closest("[data-res]");
+  if (r) { const k = r.dataset.res; if (state.done[k]) delete state.done[k]; else state.done[k] = Date.now(); save(); renderAll(); return; }
+  const a = e.target.closest("[data-all]");
+  if (a && openId) { BY[openId].r.forEach(x => { if (a.dataset.all === "1") state.done[x.id] = state.done[x.id] || Date.now(); else delete state.done[x.id]; }); save(); renderAll(); return; }
+  if (e.target.closest("#close") || e.target.id === "scrim") { close(); return; }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && openId) close(); });
+window.addEventListener("hashchange", () => {
+  const h = location.hash.slice(1);
+  if (h && BY[h] && h !== openId) { openId = h; renderPanel(compute()); }
+  else if (!h && openId) { openId = null; renderPanel(compute()); }
+});
+let resetTimer = null;
+$("reset").addEventListener("click", () => {
+  const b = $("reset");
+  if (b.dataset.armed) { clearTimeout(resetTimer); delete b.dataset.armed; b.textContent = "Reset progress"; state.done = {}; save(); renderAll(); return; }
+  b.dataset.armed = "1"; b.textContent = "Click again to erase all progress";
+  resetTimer = setTimeout(() => { delete b.dataset.armed; b.textContent = "Reset progress"; }, 4000);
+});
+if (window.ResizeObserver) new ResizeObserver(() => drawEdges()).observe($("tree"));
+window.addEventListener("resize", () => drawEdges());
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawEdges());
+
+renderAll();
+{ const h = location.hash.slice(1); if (h && BY[h]) { openId = h; renderPanel(compute()); } }
+connect();
+</script>
+
+</body></html>
